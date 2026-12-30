@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+// ===== WEB APP LINK (change only if the link changes) =====
+var LINK = 'https://script.google.com/macros/s/AKfycbzbQnSEUjs3Jdg5Rx_CsZtv-GTx_t5T_ROMmodAn1AQGx8if4tOiZFGsyzrwkrr93bB/exec';
+// ========================================================================
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#123a5e">
+<title>QY2I Tracker</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="QY2I Tracker">
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;height:100dvh;font-family:Arial,sans-serif;background:#eef2f6;color:#16202a}
+iframe{flex:1;width:100%;border:0}
+#bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border-bottom:1px solid #b9c4cf}
+#bar span{flex:1}
+#bar button{padding:11px 18px;border:0;border-radius:8px;background:#14804a;color:#fff;font-weight:bold;font-size:16px}
+[hidden]{display:none!important}
+#note{padding:24px;text-align:center;font-weight:bold}
+</style>
+</head>
+<body>
+<div id="bar" hidden><span>Install QY2I Tracker on this phone</span><button id="install">Install</button></div>
+<p id="note" hidden></p>
+<script>
+var ask = null, bar = document.getElementById('bar'), note = document.getElementById('note');
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); ask = e; bar.hidden = false; });
+window.addEventListener('appinstalled', function(){ bar.hidden = true; });
+document.getElementById('install').onclick = function(){
+  if (!ask) return;
+  ask.prompt();
+  ask = null; bar.hidden = true;
+};
+function say(t){ note.textContent = t; note.hidden = false; }
+LINK = LINK.trim();
+if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(LINK)) {
+  say('The tracker link is not set. Edit index.html and paste the web app link ending in /exec.');
+} else {
+  if (!navigator.onLine) say('No internet connection. Connect and open the app again.');
+  var f = document.createElement('iframe');
+  f.src = LINK; f.title = 'QY2I Inspection Tracker'; f.allow = 'camera';
+  document.body.appendChild(f);
+}
+window.addEventListener('online', function(){ if (!note.hidden) location.reload(); });
+</script>
+</body>
+</html>
