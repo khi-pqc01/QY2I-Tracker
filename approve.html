@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+// ===== WEB APP LINK (change only if the link changes) =====
+var LINK = 'https://script.google.com/macros/s/AKfycbzbQnSEUjs3Jdg5Rx_CsZtv-GTx_t5T_ROMmodAn1AQGx8if4tOiZFGsyzrwkrr93bB/exec';
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>QY2I Report Approval</title>
+<link rel="icon" href="icon-192.png">
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;height:100dvh;font-family:Calibri,Arial,sans-serif;background:#f5f7fa;color:#000}
+iframe{flex:1;width:100%;border:0}
+p{padding:24px;text-align:center;font-weight:bold}
+</style>
+</head>
+<body>
+<script>
+function open_(){
+  document.body.innerHTML = '';
+  var code = location.hash.slice(1), el;
+  if (/^[0-9a-f]{64}$/.test(code)) {
+    el = document.createElement('iframe');
+    el.setAttribute('credentialless', '');   // load without the Google accounts signed in to this browser
+    el.title = 'Report approval';
+    el.src = LINK + '?a=' + code;
+  } else {
+    el = document.createElement('p');
+    el.textContent = 'This approval link is not complete. Please open it again from the mail.';
+  }
+  document.body.appendChild(el);
+}
+window.addEventListener('hashchange', open_);
+open_();
+</script>
+</body>
+</html>
